@@ -61,7 +61,7 @@ risk-adjusted APY.
                     │              ▼    │                         │
                     │      ┌──────────────┐      ┌──────────┐    │
                     │      │  Allocator   │─────►│ Indexer  │    │
-                    │      │  (4h ticks)  │      │ +REST API│    │
+                    │      │  (hourly)   │      │ +REST API│    │
                     │      └──────┬───────┘      └────┬─────┘    │
                     │             │ rebalance        │ events    │
                     │             ▼                   ▼          │
@@ -74,12 +74,13 @@ and issues 12-decimal `bvUSDC` shares (asset 6 + 6 virtual offset — an inflati
 defense). It walks an onchain **deposit queue** — every fresh deposit is pushed into the
 queue head *in the same transaction*, so money never waits for the bot.
 
-**The allocator** (TypeScript keeper) re-runs every 4 hours:
+**The allocator** (TypeScript keeper) re-runs every hour:
 
 1. Pulls live APYs for every registered strategy from the Morpho Blue API
-2. Re-ranks strategies by risk-adjusted yield (tier caps: 80% / 50% / 20%)
+2. Re-ranks strategies by risk-adjusted yield (tier caps — live 100%/100%/100%
+   during the dynamic-APY experiment; defaults 80/50/20)
 3. Only moves money when a challenger beats the incumbent by **≥0.80 pp APY**
-   (rank hysteresis) *and* the drift exceeds **≥0.50% of TVL** (moves must pay for
+   (rank hysteresis) *and* the drift exceeds **≥0.60% of TVL** (moves must pay for
    themselves)
 4. Re-writes the onchain deposit queue to its ranking — new deposits always go to the
    model's best pick
@@ -117,10 +118,15 @@ withdraw path is slippage-protected with onchain floors.
 | Gauntlet USDC Frontier | 2 | 20% |
 | Steakhouse High Yield USDC | 1 | 50% |
 
+> 🧪 **Live right now:** all three tier caps are set to **100%** (dynamic-APY
+> experiment). The 80/50/20 above are the production defaults.
+
 ---
 
 ## 🔍 Trust & transparency
 
+- **[Releases](https://github.com/NukeThemAII/EarnGrid-Docs/releases)** — the
+  public changelog: one release per version, each linking its audit section.
 - **[System Health](https://earngrid.site/health)** — live service status, onchain
   state, recent events. All measured, nothing mocked.
 - **[Audit](https://earngrid.site/audit.html)** — full findings, threat model, and
