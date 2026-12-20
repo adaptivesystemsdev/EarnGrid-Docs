@@ -105,7 +105,7 @@ unpause. That stays with the admin, behind the timelock.
 | **Referrals** | 20 % of the fee a referred depositor pays goes to their referrer |
 | **Swap spread** | 0.30 % (hard cap 1 %, not governable) |
 | **P2P escrow fee** | 3 %, deposited into the vault on release |
-| **TVL cap** | 1,000 USDC during launch. Raising it is timelocked; withdrawals are never capped |
+| **TVL cap** | 1,000,000 USDC (raised from 1,000 on 2026-12-20). Raising it is timelocked; withdrawals are never capped |
 | **Governance** | One admin behind a timelock, plus a keeper limited to rebalance and pause |
 | **Verification** | Sourcify `exact_match` on creation *and* runtime, all three contracts |
 
@@ -150,6 +150,16 @@ Earlier v1 vaults were migrated and are empty. Nothing here points at them.
   are readable on BaseScan.
 - **Audit**: the v3 audit report will be published here. The earlier report covered the
   retired v2 contracts and has been withdrawn.
+
+---
+
+## 🧩 Also on Base, by the same builder
+
+- **[Unveil](https://unveilmarket.xyz)**: sell anything digital with a link (a URL, a key, a file or Telegram access) and get
+  paid in USDC, EURC or ETH. The seller is paid inside the buyer's transaction; optional onchain escrow.
+  Contracts: [`UnveilMarket`](https://basescan.org/address/0xE4c9b580e474eA2bcDEbc5207A58D40088B7dBA8#code) ·
+  [`UnveilEscrow`](https://basescan.org/address/0x1694E9E99e8Fa762918Ad20884D0CE173a4BfAA5#code)
+- **[EarnGrid emergency exit](https://adaptivesystemsdev.github.io/EarnGrid-Emergency/)**: withdraw with only a wallet and a public RPC.
 
 ---
 
